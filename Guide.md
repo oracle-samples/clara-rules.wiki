@@ -40,7 +40,7 @@ The first argument is a vector of keywords to indicate parameters to a query. Fo
 (defquery get-promotions
   "Query to find promotions for the purchase."
   [:?type]
-  [?promotion <- Promotion (== ?type type]) ; Bind the ?type query to the promotion type.
+  [?promotion <- Promotion (== ?type type)]) ; Bind the ?type query to the promotion type.
 ```
 
 A caller may then execute that query with arguments. So if we only wanted to find lunch promotions, we might perform the query like this:
