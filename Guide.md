@@ -17,6 +17,10 @@ A simple rule looks like this:
 
 Where _Purchase_ is a Clojure Record or Java JavaBean containing an _item_ field. If there exists a purchase that matches the _:gizmo_ keyword, a new promotion is inserted into working memory, by simply creating a new Promotion record.
 
+The _left-hand side_ of the rule -- everything prior to the "=>" in the above -- uses a constraint expression described in the _Constraint Expressions_ section below.
+
+The _right-hand side_ of the rule -- everything past the "=>" in the above example -- is simply a Clojure S-expression and can invoke arbitrary code, or use _insert!_ to insert new information into the working memory.
+
 ## Defining queries
 Queries are typically defined with **defquery**, which has the following structure:
 
@@ -30,16 +34,52 @@ A sample query looks like this:
   []
   [?promotion <- Promotion])
 ```
+The first argument is a vector of keywords to indicate parameters to a query. For instance, if we wanted to run a query that retrieves only a certain type of promotions, we might write this:
 
+```clj
+(defquery get-promotions
+  "Query to find promotions for the purchase."
+  [:?type]
+  [?promotion <- Promotion (== ?type type]) ; Bind the ?type query to the promotion type.
+```
 
+A caller may then execute that query with arguments. So if we only wanted to find lunch promotions, we might perform the query like this:
 
-## Using the
+```clj
+(query session get-promotions :?type :lunch)
+```
 
-Developer documentation will be coming here.
+The conditions used by a query are the same structure as the left-hand side of a rule. See the _Condition Expressions_ section below for usage.
 
-For now, refer to the [introduction](Introduction), [architecture overview](Architecture), and [clara examples](https://github.com/rbrush/clara-examples) project to see how to use the system.
+## Condition Expressions
+
+_Condition Expressions_ are the contents of the left-hand side of rules, or the constraints used in queries.
+
+This part of rules and queries contains a series of expressions, each of which is one of the following:
+
+* A _fact expression_, which selects a fact based on some given criteria. 
+* A _boolean_ expression, which is simply a hierarchical and/or/not structure of other expressions.
+* An _accumulator_, which is mechanism to reason about collections of facts
+* A _test_, which is an arbitrary Clojure S-expression that can run predicate-style tests on variables bound earlier in the rule or query.
+
+Details on each of these are below.
+
+### Fact Expressions
+TODO: add details
+
+### Boolean Expressions
+TODO: add details.
+
+### Accumulators
+TODO: add details
+
+### Tests
+TODO: add details
 
 ## Additional Resources
+* [Introduction to Clara](Introduction)
+* [Architecture overview](Architecture)
+* [clara examples](https://github.com/rbrush/clara-examples)
 * [Railroad diagram of Clara syntax](http://rbrush.github.io/clara-rules/railroad/index.html)
 * [Clojure API Documentation](http://rbrush.github.io/clara-rules/doc/index.html)
 * [Java API Documentation](http://rbrush.github.io/clara-rules/javadoc/index.html)
