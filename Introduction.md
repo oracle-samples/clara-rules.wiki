@@ -67,7 +67,7 @@ Consuming logic can then query the working memory for Promotion facts, returning
             (->Purchase 20 :gizmo)
             (->Purchase 120 :widget)) ; Insert some facts.
     (fire-rules)
-    (query get-promotions {}))
+    (query get-promotions))
 ```
 
 This loads the set of rules and queries defined in the _clara.examples.shopping_ namespace, inserts some facts, fires all rules, and executes a query to get the promotions. The return value is a sequence containing items that matched the query.
