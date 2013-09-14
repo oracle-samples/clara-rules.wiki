@@ -110,7 +110,7 @@ This will generate a rule that fires if the Customer fact has a vip status, **or
 
 Accumulators are used to reason over collections of facts, much like how we might use _map_, _reduce_ and similar operations in Clojure. They are similar to the concept of the same name in Jess and Drools.
 
-See the [Accumulators] page for details on writing accumulators, but here we show an example of using a built-in accumulator:
+See the [accumulators](Accumulators) page for details on writing accumulators, but here we show an example of using a built-in accumulator:
 
 ```clj
 ;; Creates an accumulator that selects the item with the newest timestamp field.
