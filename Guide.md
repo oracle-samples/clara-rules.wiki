@@ -65,6 +65,8 @@ This part of rules and queries contains a series of expressions, each of which i
 Details on each of these are below.
 
 ### Fact Expressions
+![fact expression](http://rbrush.github.io/clara-rules/railroad/diagram/FACT_CONSTRAINT.png)
+
 TODO: add details
 
 ### Boolean Expressions
