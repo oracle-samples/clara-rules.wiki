@@ -70,12 +70,18 @@ Details on each of these are below.
 TODO: add details
 
 ### Boolean Expressions
+![boolean expression](http://rbrush.github.io/clara-rules/railroad/diagram/BOOLEAN_EXPR.png)
+
 TODO: add details.
 
 ### Accumulators
+![accumulator expression](http://rbrush.github.io/clara-rules/railroad/diagram/ACCUM_EXPR.png)
+
 TODO: add details
 
 ### Tests
+![test expression](http://rbrush.github.io/clara-rules/railroad/diagram/TEST_EXPR.png)
+
 TODO: add details
 
 ## Additional Resources
