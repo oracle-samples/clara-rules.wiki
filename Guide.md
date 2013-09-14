@@ -92,17 +92,53 @@ This example does the following:
 ### Boolean Expressions
 ![boolean expression](http://rbrush.github.io/clara-rules/railroad/diagram/BOOLEAN_EXPR.png)
 
-TODO: add details.
+Boolean expressions are simply prefix-style boolean operations over fact expressions, or nested boolean expressions. Clara prefers the use of keyword ':and', :or', and ':not' for its boolean expressions to keep clear what expressions are part of a Rete network as opposed to a normal Clojure expression.
+
+An example boolean expression may look like this:
+
+```clj
+[:or [Customer (= status :vip)]
+     [Promotion (= type :discount-month)]]
+```
+
+This will generate a rule that fires if the Customer fact has a vip status, **or** there is a promotion of type discount month.
+
+:and, :or, and :not operations can be nested as one would expect.
 
 ### Accumulators
 ![accumulator expression](http://rbrush.github.io/clara-rules/railroad/diagram/ACCUM_EXPR.png)
 
-TODO: add details
+Accumulators are used to reason over collections of facts, much like how we might use _map_, _reduce_ and similar operations in Clojure. They are similar to the concept of the same name in Jess and Drools.
+
+See the [Accumulators] page for details on writing accumulators, but here we show an example of using a built-in accumulator:
+
+```clj
+;; Creates an accumulator that selects the item with the newest timestamp field.
+(def newest-temp (acc/max :timestamp :returns-fact true))
+
+(defrule get-current-temperature
+  [?current-temp <- newest-temp :from [Temperature (== ?location location)]]
+  =>
+  ; Do something.
+  )
+```
+Accumulators may also be used to find minimum, maximum, average values, or do other summarization or selection for a set of matching records.
 
 ### Tests
 ![test expression](http://rbrush.github.io/clara-rules/railroad/diagram/TEST_EXPR.png)
 
-TODO: add details
+Tests in clara are simple predicates that can be run over variables bound earlier in the rule or query. For example:
+
+```clj
+(defrule get-friends
+   [Person (== ?name1 name) (== ?age1 age)]
+   [Person (== ?name2 name) (== ?age2 age)]
+   [:test (> ?age1 ?age2)]
+   =>
+   (println (str ?name1 "is older than" ?name2)))
+```
+
+For reasons described in the [architecture overview](Architecture), the rule constraints themselves support only binding via the '==' operator, not arbitrary tests or comparisons between bound values. However, when such tests are necessary, than can be performed in a 'test' expression as seen here.
 
 ## Additional Resources
 * [Introduction to Clara](Introduction)
