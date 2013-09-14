@@ -64,10 +64,26 @@ This part of rules and queries contains a series of expressions, each of which i
 
 Details on each of these are below.
 
+### Variable Bindings
+One ke
+
 ### Fact Expressions
 ![fact expression](http://rbrush.github.io/clara-rules/railroad/diagram/FACT_CONSTRAINT.png)
 
-TODO: add details
+Fact expressions are the simplest and most common form of Clara conditions. They start with an optional binding for the fact, in the form of _[?variableName <- MyFactType]_. The fact type is then followed by zero or more S-expressions which can either be predicates run against a fact, or bindings (via the == macro), as described above.
+
+A simple fact expression may look like this:
+
+```clj
+[?person <- Person (= first-name "Alice") (== ?last-name last-name)]
+```
+
+This example does the following:
+
+* Matches all facts of type Person
+* Eliminates any Person facts that don't have a first-name attribute that is equal to "Alice"
+* Creates a new binding _?last-name_, which contains the value of the last-name field in matched Person facts. 
+* Creates a new binding _?person_, which contains the value of the matched Person object.
 
 ### Boolean Expressions
 ![boolean expression](http://rbrush.github.io/clara-rules/railroad/diagram/BOOLEAN_EXPR.png)
@@ -88,6 +104,8 @@ TODO: add details
 * [Introduction to Clara](Introduction)
 * [Architecture overview](Architecture)
 * [clara examples](https://github.com/rbrush/clara-examples)
-* [Railroad diagram of Clara syntax](http://rbrush.github.io/clara-rules/railroad/index.html)
+* [Full railroad diagram of Clara syntax](http://rbrush.github.io/clara-rules/railroad/index.html)
 * [Clojure API Documentation](http://rbrush.github.io/clara-rules/doc/index.html)
 * [Java API Documentation](http://rbrush.github.io/clara-rules/javadoc/index.html)
+
+Railroad diagrams generated with http://railroad.my28msec.com/rr/ui
