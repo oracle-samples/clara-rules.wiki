@@ -65,7 +65,11 @@ This part of rules and queries contains a series of expressions, each of which i
 Details on each of these are below.
 
 ### Variable Bindings
-One ke
+A key part of any rule engine is the ability to bind values to variables and unify variables to ensure all items described in a rule are constant.
+
+In Clara, variable bindings can be performed within fact expressions and accumulators described below. They typically take the form of a bind operation _==_, or as an assignment-style operator _(<-)_ to bind an entire fact. See the Fact expressions section below for details.
+
+Bound variables can be referenced in tests and the right-hand side of rules.
 
 ### Fact Expressions
 ![fact expression](http://rbrush.github.io/clara-rules/railroad/diagram/FACT_CONSTRAINT.png)
