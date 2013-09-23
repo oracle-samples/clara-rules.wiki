@@ -36,7 +36,7 @@ First, facts in Clara must be immutable. To change a value, the user must remove
 
 Second, the requirement of hash-based joins eliminates a number of options when writing rules, such as doing arbitrary comparisons in-line between constraints. Fortunately, for most problems there are other ways of modeling rules so such comparisons aren't necessary. These include:
 
-* Using _accumulators_ to reason over collections of related facts. Rather than comparing a fact to its siblings to find, say, the one with the newest timestamp, an accumulator can more efficiently locate it, resulting in improved efficiency.
+* Using [_accumulators_](Accumulators) to reason over collections of related facts. Rather than comparing a fact to its siblings to find, say, the one with the newest timestamp, an accumulator can more efficiently locate it, resulting in improved efficiency.
 * Clara still offers the ability to run arbitrary tests between joined facts using the _test_ facility. This is similar to the _test_ expression in Jess or the _eval_ expression in Drools, where arbitrary logic can be run to test previously bound variables.
 
 It should be noted an additional advantage to the "hash join only" restriction is predictable performance. An arbitrary comparison in other rules engines can degrade to n-squared performance -- comparing one instance of a fact type to every other instance -- and it's not always clear to the user when such a degradation could occur.
