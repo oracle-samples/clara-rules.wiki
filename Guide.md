@@ -130,7 +130,7 @@ Accumulators may also be used to find minimum, maximum, average values, or do ot
 Tests in clara are simple predicates that can be run over variables bound earlier in the rule or query. For example:
 
 ```clj
-(defrule get-friends
+(defrule is-older-than
    [Person (== ?name1 name) (== ?age1 age)]
    [Person (== ?name2 name) (== ?age2 age)]
    [:test (> ?age1 ?age2)]
