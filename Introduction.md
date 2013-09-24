@@ -1,4 +1,4 @@
-Clara offersforward-chaining rules in Clojure with Java interoperability. The [project page](https://github.com/rbrush/clara-rules) gives an overview; here we look at Clara's approach to simplify expression of business logic. 
+Clara offers forward-chaining rules in Clojure with Java interoperability. The [project page](https://github.com/rbrush/clara-rules) gives an overview; here we look at Clara's approach to simplify expression of business logic. 
 
 ### Logical Knots
 Two things pop out as Clojure's strengths: the dramatic reduction of our systems' state space, and flexibility to model logic and program flow as simply as possible. Excellent Clojure libraries have emerged to make solving many classes of programs simpler, ranging from web development (ring, hiccup, compojure), to asynchronous program flow (core.async), to logic programming (core.logic), and many others.
