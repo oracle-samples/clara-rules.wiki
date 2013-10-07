@@ -89,6 +89,24 @@ This example does the following:
 * Creates a new binding _?last-name_, which contains the value of the last-name field in matched Person facts. 
 * Creates a new binding _?person_, which contains the value of the matched Person object.
 
+#### Fact Types
+The first element of a fact expression is the _fact type_, the logical type of the object that matches the condition. Clara uses Clojure's _type_ function by default to determine the type of an object. The rule itself will match if it uses that type or any ancestor of it. 
+
+The strategy for identifying the logical type can be overridden by passing a _:fact-type-fn_ option when creating the session. For instance, if a session is created in the following way:
+
+```clj
+(mk-session 'example.rule :fact-type-fn :request-type)
+```
+
+Then the caller may insert and match objects like this:
+
+```clj
+{:request-type :get :url "http://example.com/"} ; Matches rules of type :get
+{:request-type :put :url "http://example.com"} ; Matches rules of type :put
+```
+
+This way arbitrary maps can be used as Clara facts, provided a function can be specified that returns the logical type given a map.
+
 #### Destructuring Facts
 Starting in 0.2.0, facts matching a condition can be arbitrary Clojure maps and destructured using Clojure's destructuring mechanism. For instance, suppose person contained an address and we were interested in the city. We might do something like this:
 
