@@ -89,6 +89,22 @@ This example does the following:
 * Creates a new binding _?last-name_, which contains the value of the last-name field in matched Person facts. 
 * Creates a new binding _?person_, which contains the value of the matched Person object.
 
+#### Destructuring Facts
+Starting in 0.2.0, facts matching a condition can be arbitrary Clojure maps and destructured using Clojure's destructuring mechanism. For instance, suppose person contained an address and we were interested in the city. We might do something like this:
+
+```clj
+[Person [{{city :city state :state} :address}] (= ?city city)]
+```
+
+Note that destructuring itself is optional; in its simplest form this could be used just to bind the fact as an argument, just as we would in a function call. For instance:
+
+```clj
+[Person [person] (= ?city (get-in person [:city :address]))]
+```
+Does the same, binding person as the fact argument and simply accessing the nested fields.
+
+If no destructuring block is provided at all, then the default destructuring simply exposes the name of each _field_ of the type to the constraints. Clara _fields_ are simply record fields if the fact is a Clojure record, or Java Bean properties in the case of a bean.
+
 ### Boolean Expressions
 ![boolean expression](http://rbrush.github.io/clara-rules/railroad/diagram/BOOLEAN_EXPR.png)
 
