@@ -65,21 +65,21 @@ This part of rules and queries contains a series of expressions, each of which i
 Details on each of these are below.
 
 ### Variable Bindings
-A key part of any rule engine is the ability to bind values to variables and unify variables to ensure all items described in a rule are constant.
+A key part of any rule engine is the ability to bind values to variables and unify variables to ensure all items described in a rule are consistent.
 
-In Clara, variable bindings can be performed within fact expressions and accumulators described below. They typically take the form of a bind operation _==_, or as an assignment-style operator _(<-)_ to bind an entire fact. See the Fact expressions section below for details.
+In Clara, bindable variables are prefixed with a question mark. As of 0.2, any comparison of a bindable variable (using = or ==) to a fact variable, will bind that value, and ensure all references to the bound variable are consistent across all conditions in the rule. Variables can also be bound using an assignment-style variable, <-. See the Fact expressions section below for details.
 
-Bound variables can be referenced in tests and the right-hand side of rules.
+Bound variables can be referenced in tests and the right-hand side of rules, by simply using them as an in-scope Clojure variable.
 
 ### Fact Expressions
 ![fact expression](http://rbrush.github.io/clara-rules/railroad/diagram/FACT_CONSTRAINT.png)
 
-Fact expressions are the simplest and most common form of Clara conditions. They start with an optional binding for the fact, in the form of _[?variableName <- MyFactType]_. The fact type is then followed by zero or more S-expressions which can either be predicates run against a fact, or bindings (via the == macro), as described above.
+Fact expressions are the simplest and most common form of Clara conditions. They start with an optional binding for the fact, in the form of _[?variableName <- MyFactType]_. The fact type is then followed by zero or more S-expressions which can either be predicates run against a fact, or bindings, as described above.
 
 A simple fact expression may look like this:
 
 ```clj
-[?person <- Person (= first-name "Alice") (== ?last-name last-name)]
+[?person <- Person (= first-name "Alice") (= ?last-name last-name)]
 ```
 
 This example does the following:
