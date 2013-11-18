@@ -21,6 +21,8 @@ The _left-hand side_ of the rule -- everything prior to the "=>" in the above --
 
 The _right-hand side_ of the rule -- everything past the "=>" in the above example -- is simply a Clojure S-expression and can invoke arbitrary code, or use _insert!_ to insert new information into the working memory.
 
+All variables bound on the left-hand side are visible on the right-hand side, and can be used in arbitrary Clojure code there. In addition, a specialize binding called "__?token__", which is a record that includes _facts_ -- a sequence of working-memory elements -- and _bindings_, which is a map of the bindings above. Typically this won't be needed for most use cases, but does offer context on why the rule fired.
+
 ## Defining queries
 Queries are typically defined with **defquery**, which has the following structure:
 
