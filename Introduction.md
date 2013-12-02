@@ -5,7 +5,7 @@ Two things pop out as Clojure's strengths: the dramatic reduction of our systems
 
 This library is targeted at problems that lend themselves to forward-chaining rules. As we get better at managing state and program flow, our biggest source of complexity comes from what I call _logical knots_: arbitrary business logic with complex dependencies on other logic and data, with frequent changes that require deep dives into that logic. Even a functional approach to such problems can become unwieldy, with hierarchies of function calls too deep to easily reason about. Evolving business needs may require some function deep in the stack to suddenly require new input, forcing changes to multiple consumers. 
 
-These are good cases for a rules approach. Instead of adding and updating functions for new business logic, we express logic independently of rules that run against a working memory of our data. We can reason about units of logic independently and apply updates without cascading changes.
+These are good cases for a rules approach. Instead of adding and updating functions for new business logic, we express logic independently as rules that run against a working memory of our data. We can reason about units of logic independently and apply updates without cascading changes.
 
 ### Example
 Here we look at a simple example using Clara to simplify business logic. Readers familiar with existing rules engines like Jess or Drools may be interested in the more involved [sensors example](https://github.com/rbrush/clara-examples/blob/master/src/main/clojure/clara/examples/sensors.clj).
