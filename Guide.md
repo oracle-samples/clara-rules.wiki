@@ -179,6 +179,7 @@ For reasons described in the [architecture overview](Architecture), the rule con
 ## Additional Resources
 * [Introduction to Clara](Introduction)
 * [Architecture overview](Architecture)
+* [ClojureScript support](ClojureScript)
 * [clara examples](https://github.com/rbrush/clara-examples)
 * [Full railroad diagram of Clara syntax](http://rbrush.github.io/clara-rules/railroad/index.html)
 * [Clojure API Documentation](http://rbrush.github.io/clara-rules/doc/index.html)
