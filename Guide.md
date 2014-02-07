@@ -1,4 +1,4 @@
-Developer documentation is in progress.
+This guide shows the syntax and examples of using Clara.
 
 ## Defining rules
 Rules are typically defined with **defrule**, which has this structure:
