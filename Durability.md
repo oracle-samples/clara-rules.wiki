@@ -5,6 +5,12 @@ The state of Clara sessions can be obtained as a data structure that can be pers
 Durability support is provided by the [clara.rules.durability](http://www.toomuchcode.org/clara-rules/doc/clara.rules.durability.html) namespace. Here's an example of use:
 
 ```clj
+(ns clara.durability-example
+  (:require [clara.rules :refer :all]
+            [clara.rules.durability :as d]))
+
+...
+
 ;; Create an immutable session for use.
 (def session (mk-session 'clara.sample-ruleset))
 
