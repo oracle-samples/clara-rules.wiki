@@ -2,4 +2,35 @@
 
 The state of Clara sessions can be obtained as a data structure that can be persisted and reloaded as needed. Clara doesn't define a storage mechanism, but users can safely write session state as an EDN or Fressian structure to arbitrary external storage.
 
+Durability support is provided by the [clara.rules.durability](http://www.toomuchcode.org/clara-rules/doc/clara.rules.durability.html) namespace. Here's an example of use:
+
+```clj
+;; Create an immutable session for use.
+(def session (mk-session 'clara.sample-ruleset))
+
+...
+  ;; Create a session and insert some facts. We then grab the state.
+  ;; Typically we would do some more work before persisting the state.
+  (let [state-structure (-> session
+                            (insert (->Temperature 10 "London")
+                                    (->WindSpeed 40 "London"))
+                            (d/session-state))]
+
+    ;; Write the state structure as EDN or Fressian to some external store.
+    ;; This can be file, database, or any other durable storage.
+    ;; (The persist-state-structure function is a placeholder for a user-provided persistence mechanism.)
+    (persist-state-structure external-store state-structure))
+
+  ;; Create a new session from our immutable prototype, and restore the previously serialized session state.
+  ;; The restore-session-state uses the same EDN structure that the session-state function produces,
+  ;; presumably reading it from some external storage.
+  (let [new-session (-> session
+                        (d/restore-session-state (load-state-structure external-store))
+                        (fire-rules)) ]
+
+    ;; Run a query and print the result.
+    (println (query new-session clara.sample-ruleset/find-cold-and-windy)))
+
+```
+
 See the [clara.rules.durability](http://www.toomuchcode.org/clara-rules/doc/clara.rules.durability.html) namespace for details.
