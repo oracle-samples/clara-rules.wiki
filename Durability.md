@@ -1,4 +1,4 @@
-**In progress -- to be included in Clara 0.6.0**
+**Note:** this feature is considered experimental since the underlying format may change between releases. However, it is usable if you are willing to drop previous session state during an upgrade.
 
 The state of Clara sessions can be obtained as a data structure that can be persisted and reloaded as needed. Clara doesn't define a storage mechanism, but users can safely write session state as an EDN or Fressian structure to arbitrary external storage.
 
