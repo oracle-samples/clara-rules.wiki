@@ -41,4 +41,4 @@ Durability support is provided by the [clara.rules.durability](http://www.toomuc
 
 ```
 
-See the [clara.rules.durability](http://www.toomuchcode.org/clara-rules/doc/clara.rules.durability.html) namespace for details.
+A [complete example is available in the clara-examples project](https://github.com/rbrush/clara-examples/blob/master/src/main/clojure/clara/examples/durability.clj). Also see the [clara.rules.durability](http://www.toomuchcode.org/clara-rules/doc/clara.rules.durability.html) namespace for details.
