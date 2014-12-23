@@ -174,8 +174,6 @@ Tests in clara are simple predicates that can be run over variables bound earlie
    (println (str ?name1 "is older than" ?name2)))
 ```
 
-For reasons described in the [architecture overview](Architecture), the rule constraints themselves support only binding via the '==' operator, not arbitrary tests or comparisons between bound values. However, when such tests are necessary, than can be performed in a 'test' expression as seen here.
-
 ## Additional Resources
 * [Introduction to Clara](Introduction)
 * [Architecture overview](Architecture)
