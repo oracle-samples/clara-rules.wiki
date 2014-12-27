@@ -1,5 +1,3 @@
-DRAFT
-
 ### Conflict Resolution
 When a set of inserted facts match multiple rules, we have to answer a question: in what order should the matched rules fire? Resolving this question in a rule engine is referred to as _conflict resolution_.
 
@@ -29,4 +27,11 @@ Clara offers a simple way to specify conflict resolution called _salience_. Sali
 Rules that don't explicitly define salience have a salience value of zero.
 
 ### Specialized Activation Groups
-Salience is built in by default starting with Clara 0.8.0
+For most users either salience or undefined rule ordering should be sufficient. But starting with Clara 0.8.0, users with specialized needs can also provide arbitrary logic to resolve activation conflicts between rules. This logic is defined by two functions. The first is an ```activation group``` function, which given a rule structure returns a value to identify the group in which the rule should be activated. The second is a comparator-style function that defines the ordering of the activation groups themselves. (There is not a defined ordering within a group.)
+
+These can be specified by providing the following options when calling mk-session:
+
+* ```:activation-group-fn```, a function applied to production structures and returns the group they should be activated with. It defaults to returning the value of the :salience property on the rule, or 0 if none exists.
+* ```:activation-group-sort-fn```, a comparator function used to sort the values returned by the above :activation-group-fn. It defaults to >, so rules with a higher salience are executed first.
+
+The above is defined in the documentation for the mk-session function.
