@@ -15,16 +15,16 @@ A simple rule looks like this:
   (insert! (->Promotion :free-lunch-with-gizmo :lunch)))
 ```
 
-Where _Purchase_ is a Clojure Record or Java JavaBean containing an _item_ field. If there exists a purchase that matches the _:gizmo_ keyword, a new promotion is inserted into working memory, by simply creating a new Promotion record.
+Where `Purchase` is a Clojure Record or Java JavaBean containing an `item` field. If there exists a purchase that matches the `:gizmo` keyword, a new promotion is inserted into working memory, by simply creating a new Promotion record.
 
-The _left-hand side_ of the rule -- everything prior to the "=>" in the above -- uses a constraint expression described in the _Constraint Expressions_ section below.
+The _left-hand side_ of the rule &mdash; everything prior to the `=>` in the above &mdash; uses a constraint expression described in the _Constraint Expressions_ section below.
 
-The _right-hand side_ of the rule -- everything past the "=>" in the above example -- is simply a Clojure S-expression and can invoke arbitrary code, or use _insert!_ to insert new information into the working memory.
+The _right-hand side_ of the rule &mdash; everything past the `=>` in the above example &mdash; is simply a Clojure S-expression and can invoke arbitrary code, or use `insert!` to insert new information into the working memory.
 
-All variables bound on the left-hand side are visible on the right-hand side, and can be used in arbitrary Clojure code there. In addition, a specialize binding called ```?__token__```, which is a record that includes _facts_ -- a sequence of working-memory elements -- and _bindings_, which is a map of the bindings above. Typically this won't be needed for most use cases, but does offer context on why the rule fired.
+All variables bound on the left-hand side are visible on the right-hand side, and can be used in arbitrary Clojure code there. In addition, a specialize binding called ```?__token__```, which is a record that includes _facts_ &mdash; a sequence of working-memory elements &mdash; and _bindings_, which is a map of the bindings above. Typically this won't be needed for most use cases, but does offer context on why the rule fired.
 
 ## Defining queries
-Queries are typically defined with **defquery**, which has the following structure:
+Queries are typically defined with **`defquery`**, which has the following structure:
 
 ![defquery railroad diagram](http://rbrush.github.io/clara-rules/railroad/diagram/QUERY.png)
 
@@ -69,14 +69,14 @@ Details on each of these are below.
 ### Variable Bindings
 A key part of any rule engine is the ability to bind values to variables and unify variables to ensure all items described in a rule are consistent.
 
-In Clara, bindable variables are prefixed with a question mark. As of 0.2, any comparison of a bindable variable (using = or ==) to a fact variable, will bind that value, and ensure all references to the bound variable are consistent across all conditions in the rule. Variables can also be bound using an assignment-style variable, <-. See the Fact expressions section below for details.
+In Clara, bindable variables are prefixed with a question mark. As of 0.2, any comparison of a bindable variable (using `=` or `==`) to a fact variable, will bind that value, and ensure all references to the bound variable are consistent across all conditions in the rule. Variables can also be bound using an assignment-style variable, `<-`. See the Fact expressions section below for details.
 
 Bound variables can be referenced in tests and the right-hand side of rules, by simply using them as an in-scope Clojure variable.
 
 ### Fact Expressions
 ![fact expression](http://rbrush.github.io/clara-rules/railroad/diagram/FACT_CONSTRAINT.png)
 
-Fact expressions are the simplest and most common form of Clara conditions. They start with an optional binding for the fact, in the form of _[?variableName <- MyFactType]_. The fact type is then followed by zero or more S-expressions which can either be predicates run against a fact, or bindings, as described above.
+Fact expressions are the simplest and most common form of Clara conditions. They start with an optional binding for the fact, in the form of `[?variableName <- MyFactType]`. The fact type is then followed by zero or more S-expressions which can either be predicates run against a fact, or bindings, as described above.
 
 A simple fact expression may look like this:
 
@@ -88,13 +88,13 @@ This example does the following:
 
 * Matches all facts of type Person
 * Eliminates any Person facts that don't have a first-name attribute that is equal to "Alice"
-* Creates a new binding _?last-name_, which contains the value of the last-name field in matched Person facts. 
-* Creates a new binding _?person_, which contains the value of the matched Person object.
+* Creates a new binding `?last-name`, which contains the value of the last-name field in matched Person facts. 
+* Creates a new binding `?person`, which contains the value of the matched Person object.
 
 #### Fact Types
 The first element of a fact expression is the _fact type_, the logical type of the object that matches the condition. Clara uses Clojure's _type_ function by default to determine the type of an object. The rule itself will match if it uses that type or any ancestor of it. 
 
-The strategy for identifying the logical type can be overridden by passing a _:fact-type-fn_ option when creating the session. For instance, if a session is created in the following way:
+The strategy for identifying the logical type can be overridden by passing a `:fact-type-fn` option when creating the session. For instance, if a session is created in the following way:
 
 ```clj
 (mk-session 'example.rule :fact-type-fn :request-type)
@@ -128,7 +128,7 @@ If no destructuring block is provided at all, then the default destructuring sim
 ### Boolean Expressions
 ![boolean expression](http://rbrush.github.io/clara-rules/railroad/diagram/BOOLEAN_EXPR.png)
 
-Boolean expressions are simply prefix-style boolean operations over fact expressions, or nested boolean expressions. Clara prefers the use of keyword ':and', :or', and ':not' for its boolean expressions to keep clear what expressions are part of a Rete network as opposed to a normal Clojure expression.
+Boolean expressions are simply prefix-style boolean operations over fact expressions, or nested boolean expressions. Clara prefers the use of keyword `:and`, `or`, and `:not` for its boolean expressions to keep clear what expressions are part of a Rete network as opposed to a normal Clojure expression.
 
 An example boolean expression may look like this:
 
@@ -139,12 +139,12 @@ An example boolean expression may look like this:
 
 This will generate a rule that fires if the Customer fact has a vip status, **or** there is a promotion of type discount month.
 
-:and, :or, and :not operations can be nested as one would expect.
+`:and`, `:or`, and `:not` operations can be nested as one would expect.
 
 ### Accumulators
 ![accumulator expression](http://rbrush.github.io/clara-rules/railroad/diagram/ACCUM_EXPR.png)
 
-Accumulators are used to reason over collections of facts, much like how we might use _map_, _reduce_ and similar operations in Clojure. They are similar to the concept of the same name in Jess and Drools.
+Accumulators are used to reason over collections of facts, much like how we might use `map`, `reduce` and similar operations in Clojure. They are similar to the concept of the same name in Jess and Drools.
 
 See the [accumulators](Accumulators) page for details on writing accumulators, but here we show an example of using a built-in accumulator:
 
