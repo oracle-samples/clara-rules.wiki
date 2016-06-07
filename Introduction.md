@@ -28,7 +28,7 @@ Now suppose our business declares August as "free widget month" for orders over 
 (defrule free-widget-month
   "All purchases over $200 in August get a free widget."
   [Order (= :august month)]
-  [Total (> total 200)]
+  [Order (> total 200)]
   =>
   (insert! (->Promotion :free-widget-month :widget)))
 ```
