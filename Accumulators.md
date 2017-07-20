@@ -12,7 +12,7 @@ Accumulators are implemented using Clojure's reducers library. An accumulator is
 * **retract-fn** - An optional function that accepts a previously reduced output and a fact, and returns a new reduced output with the given fact retracted.
 * **convert-return-fn** - an operation that performs some conversion on the reduce/combine value before returning it to the caller
 
-Accumulators can be created with the _accumulate_ function in the clara.rules namespace. A set of [common accumulators](http://rbrush.github.io/clara-rules/doc/clara.rules.accumulators.html) is also pre-defined for convenience.
+Accumulators can be created with the _accumulate_ function in the clara.rules namespace. A set of [common accumulators](http://www.clara-rules.org/apidocs/0.15.2/clojure/clara.rules.accumulators.html) is also pre-defined for convenience.
 
 Here's an example of an accumulator in action:
 
@@ -28,4 +28,4 @@ Here's an example of an accumulator in action:
 ```
 
 ##Resources
-* [Common accumulators](http://rbrush.github.io/clara-rules/doc/clara.rules.accumulators.html) pre-defined in Clara.
+* [Common accumulators](http://www.clara-rules.org/apidocs/0.15.2/clojure/clara.rules.accumulators.html) pre-defined in Clara.
