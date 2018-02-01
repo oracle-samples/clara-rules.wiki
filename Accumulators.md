@@ -27,5 +27,5 @@ Here's an example of an accumulator in action:
   )
 ```
 
-##Resources
+## Resources
 * [Common accumulators](http://www.clara-rules.org/apidocs/0.15.2/clojure/clara.rules.accumulators.html) pre-defined in Clara.
